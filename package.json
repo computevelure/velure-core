@@ -1,0 +1,13 @@
+{
+  "name": "velure-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/resolver.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
