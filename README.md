@@ -2,34 +2,36 @@
 
 **Compute Once. Build Beyond.**
 
-Velure Compute's initial reusable computation engine. This is an early, local reference implementation, not a production network.
+Version 0.2.0 — local reference engine for reusable computation.
 
-## Current functionality
+## Capabilities
 
-- SHA-256 task identity over a versioned task name and exact input.
-- Deterministic text analysis.
-- In-memory exact-match reuse.
-- Isolated resolver instances and defensive copies of cached output.
+- Versioned SHA-256 request identity over exact input.
+- Deterministic Unicode-aware text analysis.
+- Bounded in-memory least-recently-used cache with execution, reuse and eviction counters.
+- Versioned artifacts with a digest covering their identity and output.
+- Defensive copies and isolated resolver instances.
 
 ## Run
 
-Requires Node.js 20 or later. No external dependencies.
+Node.js 20+; no external dependencies.
 
 ```sh
 npm test
 ```
 
 ```js
-import { createResolver } from './src/resolver.mjs';
-const resolver = createResolver();
-console.log(resolver.resolveText('Velure Compute')); // execute
-console.log(resolver.resolveText('Velure Compute')); // reuse
+import { createResolver, verifyArtifact } from './src/resolver.mjs';
+const resolver = createResolver({ maxEntries: 100 });
+const first = resolver.resolveText('Velure Compute'); // execute
+const next = resolver.resolveText('Velure Compute'); // reuse
+console.log(verifyArtifact(next), resolver.stats);
 ```
 
-## Limits
+## Trust boundaries
 
-The reference task is fixed to text analysis. The digest identifies the request; it is not a proof of correctness. Persistent storage, runtime isolation, cross-organization reuse, artifact licensing, independent verification, and on-chain settlement remain planned.
+The artifact digest checks internal consistency, not independent correctness, authorship or authenticity. An attacker can recompute an unkeyed digest. The engine is local; the cache is not persistent, and no network, on-chain settlement, runtime isolation or production verification is implemented. Input identity is exact, not semantic.
 
-## Related project
+## Development
 
-[Velure Compute](https://github.com/computevelure/ComputeVelure)
+[Website](https://velurecompute.tech) · [Studio source](https://github.com/computevelure/ComputeVelure)
